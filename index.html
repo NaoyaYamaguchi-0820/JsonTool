@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSONツール</title>
+    <link href="./bootstrap.min.css" rel="stylesheet">
+    <script src="./index.js" defer></script>
+</head>
+<body class="container mt-5">
+    <h1 class="text-center mb-4">JSONツール</h1>
+    <p class="text-center">JSON部分を切り出し、整形して出力するツールです。</p>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="jsonInput" class="form-label">JSON入力:</label>
+            <textarea id="jsonInput" class="form-control" rows="10">{"name": "太郎","age": 25,"isStudent": false}</textarea>
+        </div>
+        <div class="col-md-6">
+            <label for="jsonOutput" class="form-label">出力:</label>
+            <textarea id="jsonOutput" class="form-control" rows="10"></textarea>
+        </div>
+    </div>
+    <div class="text-center mb-3">
+        <button id="executeButton" class="btn btn-primary">実行</button>
+    </div>
+    <div class="text-center mb-3">
+        <button id="compressButton" class="btn btn-secondary">1行に圧縮</button>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-8 offset-md-2">
+            <div class="input-group">
+                <input type="text" id="filename" class="form-control" placeholder="ファイル名を入力（例: data.json）" value="data.json">
+                <button id="saveButton" class="btn btn-success">JSONファイルを保存</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
