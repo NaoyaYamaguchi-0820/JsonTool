@@ -48,6 +48,24 @@ document.getElementById('compressButton').addEventListener('click', () => {
 });
 
 /**
+ * JSON文字列化機能
+ * JSON文字列化ボタンがクリックされた時の処理
+ */
+document.getElementById('stringifyButton').addEventListener('click', () => {
+    const inputString = document.getElementById('jsonInput').value;
+    const outputElement = document.getElementById('jsonOutput');
+
+    try {
+        // 出力欄のJSONを文字列化
+        const parsed = JSON.stringify(inputString);
+        outputElement.value = parsed;
+    } catch (error) {
+        // JSON解析に失敗した場合はエラーメッセージを表示
+        outputElement.value = `エラー: ${error.message}`;
+    }
+});
+
+/**
  * JSONファイル保存機能
  * 保存ボタンがクリックされた時の処理
  */
