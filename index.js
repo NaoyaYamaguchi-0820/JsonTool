@@ -66,6 +66,26 @@ document.getElementById('stringifyButton').addEventListener('click', () => {
 });
 
 /**
+ * JSON解析機能
+ * JSON解析ボタンがクリックされた時の処理
+ */
+document.getElementById('parseButton').addEventListener('click', () => {
+    const inputString = document.getElementById('jsonInput').value;
+    const outputElement = document.getElementById('jsonOutput');
+
+    try {
+        // 入力欄の文字列をJSONとして解析し、2スペースインデントで整形
+        const parsed = JSON.parse(inputString);
+        const formatted = JSON.stringify(parsed, null, 2);
+        outputElement.value = formatted;
+    } catch (error) {
+        // JSON解析に失敗した場合はエラーメッセージを表示
+        outputElement.value = `エラー: ${error.message}`;
+    }
+});
+
+
+/**
  * JSONファイル保存機能
  * 保存ボタンがクリックされた時の処理
  */
